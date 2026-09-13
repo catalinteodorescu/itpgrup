@@ -1,9 +1,71 @@
-@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+@layer base {
+  [x-cloak] {
+    display: none !important;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold text-ink tracking-tight;
+  }
+  ::selection {
+    @apply bg-brand-200 text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@layer components {
+  /* "fișă tehnică" - bloc etichetă:valoare, motiv vizual recurent al brandului */
+  .record {
+    @apply border border-line rounded bg-white;
+  }
+  .record-row {
+    @apply flex items-baseline justify-between gap-4 px-4 py-3 border-b border-line last:border-b-0;
+  }
+  .record-label {
+    @apply text-sm text-ink-soft;
+  }
+  .record-value {
+    @apply font-display font-medium text-ink text-right;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded px-5 py-3 font-display font-medium text-sm transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-white hover:bg-brand-600;
+  }
+  .btn-outline {
+    @apply btn border border-ink/20 text-ink hover:border-brand-500 hover:text-brand-600;
+  }
+  .btn-amber {
+    @apply btn bg-amber text-ink hover:bg-amber-dark;
+  }
+
+  .field-label {
+    @apply block text-sm font-medium text-ink-soft mb-1.5;
+  }
+  .field-input {
+    @apply w-full rounded border border-line bg-white px-3.5 py-2.5 text-ink placeholder:text-ink-soft/50 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm text-brick;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded px-2 py-0.5 text-xs font-medium;
+  }
+  .badge-pending { @apply badge bg-amber/20 text-amber-dark; }
+  .badge-confirmed { @apply badge bg-brand-100 text-brand-700; }
+  .badge-completed { @apply badge bg-ink/10 text-ink-soft; }
+  .badge-cancelled { @apply badge bg-brick/10 text-brick; }
 }
